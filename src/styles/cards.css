@@ -588,3 +588,15 @@ a.chapter-row:hover {
 .chip.link:hover {
   border-color: var(--mint);
 }
+.exam-set.recent {
+  border-color: var(--mint);
+  box-shadow: 0 0 0 1px var(--mint-line) inset;
+}
+.recent-badge {
+  margin-left: 8px;
+  vertical-align: middle;
+  color: #121316;
+  background: var(--mint);
+  border-color: var(--mint);
+  font-size: 12px;
+}

@@ -707,6 +707,62 @@ const applicationCards = [
       },
     ],
   },
+  {
+    id: 'calc.int.param-area',
+    name: { zh: '参数曲线围成的面积', ja: '媒介変数表示された曲線と面積', kana: 'ばいかいへんすうひょうじされたきょくせんとめんせき' },
+    knowledge: ['calc.int.k.definite'],
+    formula: R`S=\int_{a}^{b}y\,dx=\int_{\alpha}^{\beta}y(t)\,x'(t)\,dt`,
+    conditions: [R`$x=x(t),\ y=y(t)$；积分限按 $x$ 从 $a$ 到 $b$ 时对应的 $t$ 来写（$t$ 可能是从大到小）。`],
+    scenarios: [R`椭圆、星形线、摆线等参数曲线与坐标轴围成的面积。`],
+    steps: [R`画出大致图形，确定要算的部分。`, R`把 $dx$ 换成 $x'(t)\,dt$，并写出 $t$ 的上下限。`, R`有对称性时只算一部分再乘倍数。`],
+    pitfalls: [R`$x$ 随 $t$ 增大而减小时，下限对应较大的 $t$，结果才是正的。`, R`常用 Wallis 公式：$\displaystyle\int_0^{\pi/2}\sin^nt\,dt$。`],
+    exercises: [
+      {
+        id: 'calc.int.param-area.ex1',
+        difficulty: '中',
+        question: {
+          zh: R`求摆线 $x=t-\sin t,\ y=1-\cos t\ (0\le t\le2\pi)$ 与 $x$ 轴围成的面积。`,
+          ja: R`サイクロイド $x=t-\sin t,\ y=1-\cos t\ (0\le t\le2\pi)$ と $x$ 軸で囲まれる部分の面積を求めよ。`,
+          en: R`Find the area between the cycloid $x=t-\sin t,\ y=1-\cos t\ (0\le t\le2\pi)$ and the $x$-axis.`,
+        },
+        answer: R`3\pi`,
+        idea: R`$S=\displaystyle\int_0^{2\pi}y\,x'(t)\,dt=\int_0^{2\pi}(1-\cos t)^2\,dt$。`,
+        solution: [
+          { math: R`\begin{aligned}S&=\int_0^{2\pi}(1-\cos t)^2\,dt\\&=\int_0^{2\pi}\left(1-2\cos t+\cos^2t\right)dt\\&=2\pi+\pi=3\pi\end{aligned}` },
+        ],
+        pitfalls: [R`$\displaystyle\int_0^{2\pi}\cos^2t\,dt=\pi$。`],
+        verify: { type: 'equal', lhs: 'integrate((1-cos(t))**2, (t, 0, 2*pi))', rhs: '3*pi' },
+      },
+    ],
+  },
+  {
+    id: 'calc.int.polar-area',
+    name: { zh: '极坐标曲线围成的面积', ja: '極座標表示された曲線と面積', kana: 'きょくざひょうひょうじされたきょくせんとめんせき' },
+    knowledge: ['calc.int.k.definite'],
+    formula: R`S=\frac{1}{2}\int_{\alpha}^{\beta}r(\theta)^{2}\,d\theta`,
+    conditions: [R`曲线 $r=r(\theta)\ (\alpha\le\theta\le\beta)$ 与从原点出发的两条射线 $\theta=\alpha$、$\theta=\beta$ 围成的扇形区域。`],
+    scenarios: [R`心形线 $r=a(1+\cos\theta)$、玫瑰线 $r=a\sin2\theta$、双纽线等围成的面积。`],
+    steps: [R`确定 $\theta$ 的范围（整条曲线绕一圈的范围）。`, R`算 $r^2$，用倍角公式化简。`, R`积分后乘 $\dfrac12$。`],
+    pitfalls: [R`系数 $\dfrac12$ 来自扇形面积 $\dfrac12r^2\Delta\theta$，最容易漏。`, R`$\displaystyle\int_0^{2\pi}\cos\theta\,d\theta=0$，$\displaystyle\int_0^{2\pi}\cos^2\theta\,d\theta=\pi$。`],
+    exercises: [
+      {
+        id: 'calc.int.polar-area.ex1',
+        difficulty: '中',
+        question: {
+          zh: R`求心形线 $r=a(1+\cos\theta)\ (a>0,\ 0\le\theta\le2\pi)$ 围成的面积。`,
+          ja: R`カージオイド $r=a(1+\cos\theta)\ (a>0,\ 0\le\theta\le2\pi)$ で囲まれる部分の面積を求めよ。`,
+          en: R`Find the area enclosed by the cardioid $r=a(1+\cos\theta)\ (a>0,\ 0\le\theta\le2\pi)$.`,
+        },
+        answer: R`\frac{3\pi a^{2}}{2}`,
+        idea: R`$r^2=a^2(1+2\cos\theta+\cos^2\theta)$。`,
+        solution: [
+          { math: R`\begin{aligned}S&=\frac12\int_0^{2\pi}a^2\left(1+2\cos\theta+\cos^2\theta\right)d\theta\\&=\frac{a^2}{2}\left(2\pi+0+\pi\right)=\frac{3\pi a^2}{2}\end{aligned}` },
+        ],
+        pitfalls: [R`$a=3$ 时面积是 $\dfrac{27\pi}{2}$。`],
+        verify: { type: 'equal', lhs: 'integrate((a*(1+cos(theta)))**2, (theta, 0, 2*pi))/2', rhs: '3*pi*a**2/2' },
+      },
+    ],
+  },
 ];
 
 export const integralsChapter = {

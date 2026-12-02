@@ -123,6 +123,36 @@ const basicCards = [
       },
     ],
   },
+  {
+    id: 'calc.partial.euler-homogeneous',
+    name: { zh: '齐次函数与 Euler 关系式', ja: '同次関数とオイラーの関係式', kana: 'どうじかんすうとオイラーのかんけいしき' },
+    knowledge: ['calc.partial.k.partial'],
+    formula: R`f(tx,ty)=t^{k}f(x,y)\ \Longrightarrow\ xf_x+yf_y=k\,f`,
+    conditions: [R`$f$ 是 $k$ 次齐次函数且可微。$k=0$ 时右边为 $0$。`],
+    scenarios: [R`证明 $x\dfrac{\partial z}{\partial x}+y\dfrac{\partial z}{\partial y}=kz$ 一类的等式。`],
+    steps: [R`直接求 $f_x$、$f_y$ 代入左边化简（考试中最稳妥）。`, R`或者先说明 $f$ 是 $k$ 次齐次函数，再引用 Euler 关系式。`],
+    pitfalls: [R`$\dfrac{x+y}{x-y}$、$\dfrac{y}{x}$ 是 0 次齐次；$x^2+y^2$ 是 2 次；$\sqrt{x^2+y^2}$ 是 1 次。`],
+    exercises: [
+      {
+        id: 'calc.partial.euler-homogeneous.ex1',
+        difficulty: '易',
+        question: {
+          zh: R`$z=\dfrac{x+y}{x-y}$。证明 $x\dfrac{\partial z}{\partial x}+y\dfrac{\partial z}{\partial y}=0$。`,
+          ja: R`$z=\dfrac{x+y}{x-y}$ が $x\dfrac{\partial z}{\partial x}+y\dfrac{\partial z}{\partial y}=0$ を満たすことを示せ。`,
+          en: R`Show that $z=\dfrac{x+y}{x-y}$ satisfies $x\dfrac{\partial z}{\partial x}+y\dfrac{\partial z}{\partial y}=0$.`,
+        },
+        answerText: R`$z_x=-\dfrac{2y}{(x-y)^2}$，$z_y=\dfrac{2x}{(x-y)^2}$，代入得 $\dfrac{-2xy+2xy}{(x-y)^2}=0$。`,
+        idea: R`商的求导法则。`,
+        solution: [
+          { math: R`z_x=\frac{(x-y)-(x+y)}{(x-y)^2}=-\frac{2y}{(x-y)^2}` },
+          { math: R`z_y=\frac{(x-y)+(x+y)}{(x-y)^2}=\frac{2x}{(x-y)^2}` },
+          { math: R`xz_x+yz_y=\frac{-2xy+2xy}{(x-y)^2}=0` },
+        ],
+        pitfalls: [R`对 $y$ 求导时，分母 $(x-y)$ 的导数是 $-1$。`],
+        verify: { type: 'equal', lhs: 'simplify(x*diff((x+y)/(x-y), x) + y*diff((x+y)/(x-y), y))', rhs: '0' },
+      },
+    ],
+  },
 ];
 
 const chainCards = [

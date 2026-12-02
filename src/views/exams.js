@@ -47,10 +47,10 @@ function listView(data) {
         const done = qs.filter((q) => latest.has(examAttemptId(q.id))).length;
         const ok = qs.filter((q) => latest.get(examAttemptId(q.id))?.result === 'correct').length;
         const pct = qs.length ? Math.round((done / qs.length) * 100) : 0;
-        return html`<section class="card exam-set">
+        return html`<section class="card exam-set${set.recent ? ' recent' : ''}">
           <a class="exam-set-head" href="${href('exam', set.id, 1)}">
             <div>
-              <div class="exam-set-title">${set.title}</div>
+              <div class="exam-set-title">${set.title}${set.recent ? html`<span class="badge recent-badge">重点</span>` : ''}</div>
               ${set.note ? html`<div class="exam-set-note">${set.note}</div>` : ''}
             </div>
             <span class="exam-set-go">${icons.chevronRight(20)}</span>
