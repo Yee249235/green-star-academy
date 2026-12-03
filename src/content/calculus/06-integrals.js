@@ -683,11 +683,15 @@ const applicationCards = [
     id: 'calc.int.arc-length',
     name: { zh: '曲线的长度', ja: '曲線の長さ', kana: 'きょくせんのながさ' },
     knowledge: ['calc.int.k.definite'],
-    formula: [R`L=\int_a^b\sqrt{1+\bigl\{f'(x)\bigr\}^2}\,dx`, R`L=\int_\alpha^\beta\sqrt{\left(\frac{dx}{dt}\right)^2+\left(\frac{dy}{dt}\right)^2}\,dt`],
+    formula: [R`L=\int_a^b\sqrt{1+\bigl\{f'(x)\bigr\}^2}\,dx`, R`L=\int_\alpha^\beta\sqrt{\left(\frac{dx}{dt}\right)^2+\left(\frac{dy}{dt}\right)^2}\,dt`, R`L=\int_\alpha^\beta\sqrt{r^2+\left(\frac{dr}{d\theta}\right)^2}\,d\theta\quad(\text{極座標})`],
     conditions: [R`$f'$ 连续（光滑曲线）。`],
     scenarios: [R`$y=f(x)$ 或参数方程表示的曲线的弧长。`],
     steps: [R`求导数，计算根号里的式子并尽量化成完全平方。`, R`积分。`],
-    pitfalls: [R`考试中的题目通常设计成根号能开出来（完全平方或一次式）。`],
+    pitfalls: [
+      R`考试中的题目通常设计成根号能开出来（完全平方或一次式）。`,
+      R`悬链线 $y=\frac12(e^x+e^{-x})$：$1+y'^2=y^2$，所以 $\sqrt{1+y'^2}=y$。过去问已经考了 3 次。`,
+      R`问区域的「外周」「周の長さ」时，除了曲线还要加上坐标轴上的线段。`,
+    ],
     exercises: [
       {
         id: 'calc.int.arc-length.ex1',

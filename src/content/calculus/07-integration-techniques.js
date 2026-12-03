@@ -288,7 +288,7 @@ const rationalCards = [
     formula: R`\frac{P(x)}{(x-a)(x-b)}=\frac{A}{x-a}+\frac{B}{x-b}`,
     conditions: [R`分子次数 $<$ 分母次数（否则先做多项式除法）。`],
     scenarios: [R`分母能因式分解的分式。`],
-    steps: [R`分母因式分解，写出待定形式。`, R`求系数 $A,B,\dots$。`, R`逐项积分：$\dfrac{1}{x-a}\to\log|x-a|$，$\dfrac{x}{x^2+1}\to\frac12\log(x^2+1)$，$\dfrac{1}{x^2+1}\to\arctan x$。`],
+    steps: [R`分母因式分解，写出待定形式。`, R`求系数 $A,B,\dots$：两边乘以分母后代入 $x=a,\ x=b$（遮挡法：$A$ 等于把 $(x-a)$ 盖住后代入 $x=a$ 的值）。`, R`逐项积分：$\dfrac{1}{x-a}\to\log|x-a|$，$\dfrac{x}{x^2+1}\to\frac12\log(x^2+1)$，$\dfrac{1}{x^2+1}\to\arctan x$。`],
     pitfalls: [R`二次不可约因式的分子要设成 $Bx+C$。`],
     exercises: [
       {

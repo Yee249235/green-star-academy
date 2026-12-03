@@ -511,7 +511,7 @@ const elementary = [
     knowledge: ['calc.deriv.k.definition'],
     formula: [R`\sinh x=\frac{e^{x}-e^{-x}}{2},\qquad\cosh x=\frac{e^{x}+e^{-x}}{2}`, R`(\sinh x)'=\cosh x,\qquad(\cosh x)'=\sinh x`],
     conditions: [R`$\cosh^2x-\sinh^2x=1$。`],
-    scenarios: [R`题目出现 $\sinh$、$\cosh$，或 $e^{x}\pm e^{-x}$ 的组合。`],
+    scenarios: [R`题目出现 $\sinh$、$\cosh$，或 $e^{x}\pm e^{-x}$ 的组合。`, R`悬链线 $y=\cosh x$ 的弧长：$\sqrt{1+\sinh^2x}=\cosh x$，所以 $L=\int\cosh x\,dx=\sinh x$。过去问考了 3 次（都在第 1 回）。`],
     steps: [R`按定义写成 $e^{x}$、$e^{-x}$ 再求导，或直接用公式。`],
     pitfalls: [R`$(\cosh x)'=+\sinh x$，与 $\cos$ 不同，没有负号。`],
     exercises: [

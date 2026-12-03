@@ -237,11 +237,11 @@ const higherCards = [
     id: 'calc.chain.nth-derivatives',
     name: { zh: '常见函数的 n 阶导数', ja: '基本的な関数の第 n 次導関数', kana: 'きほんてきなかんすうのだい n じどうかんすう' },
     knowledge: ['calc.chain.k.higher'],
-    formula: R`\begin{aligned}\left(e^{ax}\right)^{(n)}&=a^{n}e^{ax}\\(\sin x)^{(n)}&=\sin\left(x+\frac{n\pi}{2}\right)\\(\cos x)^{(n)}&=\cos\left(x+\frac{n\pi}{2}\right)\\\left(\frac{1}{x+a}\right)^{(n)}&=\frac{(-1)^{n}n!}{(x+a)^{n+1}}\\\bigl(\log(1+x)\bigr)^{(n)}&=\frac{(-1)^{n-1}(n-1)!}{(1+x)^{n}}\end{aligned}`,
+    formula: R`\begin{aligned}\left(e^{ax}\right)^{(n)}&=a^{n}e^{ax}\\(\sin ax)^{(n)}&=a^{n}\sin\left(ax+\frac{n\pi}{2}\right)\\(\cos ax)^{(n)}&=a^{n}\cos\left(ax+\frac{n\pi}{2}\right)\\\left(\frac{1}{ax+b}\right)^{(n)}&=\frac{(-1)^{n}n!\,a^{n}}{(ax+b)^{n+1}}\\\bigl(\log(ax+b)\bigr)^{(n)}&=\frac{(-1)^{n-1}(n-1)!\,a^{n}}{(ax+b)^{n}}\end{aligned}`,
     conditions: [R`$n\ge1$ 的自然数。`],
     scenarios: [R`求 $f^{(n)}(x)$ 的一般式；有理函数先拆成部分分式。`],
     steps: [R`化成上面几种基本形式（部分分式、倍角公式等）。`, R`逐项套公式。`, R`验证 $n=1$ 时与直接求导一致。`],
-    pitfalls: [R`$\sin ax$ 的 $n$ 阶导数要乘 $a^n$：$a^n\sin\left(ax+\dfrac{n\pi}{2}\right)$。`],
+    pitfalls: [R`$\sin ax$ 的 $n$ 阶导数要乘 $a^n$：$a^n\sin\left(ax+\dfrac{n\pi}{2}\right)$。`, R`$\dfrac{1}{1-ax}$：$a$ 前面是负号，$(-1)^n$ 与 $(-a)^n$ 抵消，结果是 $\dfrac{n!\,a^n}{(1-ax)^{n+1}}$，全为正。`, R`三角函数的积（如 $\sin4x\cos3x$）先积化和差。`],
     exercises: [
       {
         id: 'calc.chain.nth-derivatives.ex1',

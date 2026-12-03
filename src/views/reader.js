@@ -11,6 +11,7 @@ import { attachFlipper } from './components/flipper.js';
 import { attachDoubleTap } from './components/double-tap.js';
 import { toast } from './components/toast.js';
 import { fitMath } from '../math/fit.js';
+import { examCardIndex } from '../exams/vault.js';
 
 export function renderReader(app, route) {
   const subject = getSubject(route.subjectId);
@@ -81,6 +82,7 @@ export function renderReader(app, route) {
     mount(el, renderPage({ subject, chapter, pages, page, lang: getLang(), state }));
     stage.appendChild(el);
     fitMath(el);
+    if (page.type === 'formula' && page.part <= 1) addExamLinks(el, page.item.id);
     document.fonts?.ready.then(() => el.isConnected && fitMath(el));
 
     prevBtn.disabled = index === 0;
@@ -100,6 +102,31 @@ export function renderReader(app, route) {
     if (!isVisited(key)) add('reads', { targetId: `page:${key}`, kind: 'visit', pageKey: key });
     if (dir !== 0) window.scrollTo({ top: 0 });
     else window.scrollTo({ top: scrollY });
+  }
+
+  // 公式卡上显示「过去问里用到这张卡的题」（只在本机解锁过题库时显示）
+  function addExamLinks(el, cardId) {
+    examCardIndex().then((map) => {
+      const hits = map?.get(cardId);
+      const article = el.querySelector('article.card.formula');
+      if (!hits?.length || !article || !el.isConnected) return;
+      const sets = new Set(hits.map((h) => h.setId)).size;
+      const kind = article.querySelector('.card-kind');
+      const badge = document.createElement('span');
+      mount(badge, html`过去问 ${sets} 套`);
+      badge.className = 'badge exam-freq';
+      kind?.insertBefore(badge, kind.querySelector('.read-count'));
+      const sec = document.createElement('div');
+      sec.className = 'card-sec exam-links';
+      mount(
+        sec,
+        html`<h3>过去问里的这类题</h3><div class="chips">${hits.map(
+          (h) => html`<a class="chip link${h.recent ? ' recent' : ''}" href="${href('exam', h.setId, h.page)}">${h.title.replace('年・', ' ').replace('（推定）', '')} ${h.label}</a>`,
+        )}</div>`,
+      );
+      const note = [...article.children].reverse().find((c) => c.tagName === 'P');
+      note ? article.insertBefore(sec, note) : article.appendChild(sec);
+    });
   }
 
   const next = () => index < pages.length - 1 && show(index + 1, 1);

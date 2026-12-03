@@ -82,3 +82,24 @@ export function lock() {
 export function examAttemptId(questionId) {
   return `exam:${questionId}`;
 }
+
+let indexCache = null;
+
+/** 公式卡 id → 引用它的过去问列表（需要本机已解锁；否则返回 null） */
+export async function examCardIndex() {
+  if (indexCache) return indexCache;
+  if (!hasStoredKey()) return null;
+  const data = await loadExams();
+  if (!data) return null;
+  const map = new Map();
+  for (const set of data.sets) {
+    set.questions.forEach((q, i) => {
+      for (const id of q.cards ?? []) {
+        if (!map.has(id)) map.set(id, []);
+        map.get(id).push({ setId: set.id, title: set.title, label: q.label, page: i + 1, recent: !!set.recent });
+      }
+    });
+  }
+  indexCache = map;
+  return map;
+}

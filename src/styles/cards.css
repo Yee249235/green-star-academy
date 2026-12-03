@@ -600,3 +600,23 @@ a.chapter-row:hover {
   border-color: var(--mint);
   font-size: 12px;
 }
+.exam-freq {
+  color: #121316;
+  background: var(--mint);
+  border-color: var(--mint);
+}
+.exam-links .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.exam-links .chip.link.recent {
+  border-color: var(--mint);
+}
+.exam-links .chip.link {
+  display: inline-flex;
+  width: auto;
+  margin: 0;
+  padding: 4px 10px;
+  font-size: 13px;
+}
